@@ -216,6 +216,39 @@ nav,.pill,#fullscreen {font-family:var(--body);font-weight:600}
 .compare dl{display:grid;grid-template-columns:max-content 1fr;gap:.12em .65em;margin:0}.compare dd{margin:0}.compare dt{font-weight:600}
 #gebruiksaanwijzing .stack{margin-top:.3em;font-size:.88em}#gebruiksaanwijzing .quote{font-size:1.15em}
 @media(max-width:620px){.board{font-size:14px}.compare dl{display:block}.compare dt{margin-top:.35em}.qgrid{inset:17% 23%}.compare article{padding:.5em}}
+/* Projectieversie van de Op Koers-compositie */
+:root{--stage-width:min(90%,1440px);--stage-gutter:clamp(24px,5vw,82px);--stage-title:clamp(36px,min(5.2vw,9.3dvh),78px)}
+.wrap{width:var(--stage-width)}
+.hero .split{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:var(--stage-gutter)}
+.hero h1{font-size:clamp(55px,min(8.7vw,15dvh),135px);line-height:1.02}
+.hero .marker::after{border-radius:60% 35% 55% 30%;height:.055em;bottom:-.10em;transform:rotate(-1.1deg) skewX(-13deg);transform-origin:center}
+.hero .split>img{width:93%;margin-inline:auto}
+.slide h2{font-size:var(--stage-title)}
+.slide .instruction{max-width:37ch;line-height:1.32}
+.slide .reminder{max-width:47ch;font-weight:400}
+.editorial-night .art-small{mix-blend-mode:normal;background:var(--cream);padding:clamp(16px,2.4vw,36px);border-radius:48% 52% 56% 44% / 54% 46% 54% 46%}
+#bedrijfsuitje .kicker{color:var(--yellow)}
+#bedrijfsuitje .lead-in .reminder{border:0;padding:0}
+#bedrijfsuitje .callout{display:block;color:var(--yellow);font-size:1.32em;margin-bottom:.3em}
+#op-de-lijn .scale{border-color:var(--yellow)}
+#op-de-lijn .scale li::before{border-color:var(--yellow)}
+#na-de-pitch .notes li{border-color:var(--red)}
+#check-in .wrap{padding-inline-start:clamp(0px,3vw,48px)}
+#check-in .questions,#voorspellen .stack{max-width:40ch}
+.model>.wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto auto 1fr;column-gap:var(--stage-gutter);align-content:center;align-items:start}
+.model .kicker,.model h2,.model-q{grid-column:1}
+.model h2{font-size:clamp(32px,min(4.5vw,8.5dvh),70px)}
+.model-q{margin:.8em 0 0;max-width:34ch}
+.model .board,.model .compare{grid-column:2;grid-row:1/4;align-self:center;width:100%;margin:0}
+.model .board{height:clamp(230px,48dvh,470px)}
+.model .pole{font-size:clamp(14px,1.45vw,22px)}
+.model .pole.top,.model .pole.bottom{display:block;min-height:0}
+.model .compare{gap:clamp(8px,1vw,18px)}
+.compare article{border-radius:12px;padding:clamp(10px,1.2vw,22px);font-size:clamp(15px,min(1.43vw,2.75dvh),23px)}
+.compare h3{margin:0 0 .65em;line-height:1.2}
+#gebruiksaanwijzing h3,#oogst h3{color:var(--red)}
+#gebruiksaanwijzing h3{color:var(--yellow)}
+@media(max-width:850px){.hero .split,.model>.wrap{display:flex;flex-direction:column;align-items:stretch;gap:12px}.model .kicker,.model-q{margin:0}.model .board{height:clamp(200px,32dvh,300px)}.model .compare{align-self:stretch}.hero .split>img{width:auto;max-width:100%}}
 </style>
 <!--
 Copyright 2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway".
@@ -370,7 +403,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="slide cream model" id="disc-overleg" aria-labelledby="disc-overleg-kop"><div class="wrap"><span class="kicker">Plenair · Het DISC-model</span><h2 id="disc-overleg-kop">Vier stijlen in hetzelfde overleg</h2><p class="model-q">De deadline is vrijdag en het werk loopt achter. Wat brengt elke stijl in?</p><div class="compare"><article class="qD"><h3><b class="key d">D</b> Daadkrachtig</h3><dl><dt>Focus</dt><dd>Resultaat</dd><dt>Aanpak</dt><dd>Hakt een knoop door</dd><dt>Vraag</dt><dd>Wat besluiten we nu?</dd></dl></article><article class="qI"><h3><b class="key i">I</b> Invloedrijk</h3><dl><dt>Focus</dt><dd>Betrokkenheid</dd><dt>Aanpak</dt><dd>Krijgt mensen enthousiast</dd><dt>Vraag</dt><dd>Wie krijgen we mee?</dd></dl></article><article class="qC"><h3><b class="key c">C</b> Consciëntieus</h3><dl><dt>Focus</dt><dd>Kwaliteit</dd><dt>Aanpak</dt><dd>Controleert de feiten</dd><dt>Vraag</dt><dd>Wat weten we zeker?</dd></dl></article><article class="qS"><h3><b class="key s">S</b> Stabiel</h3><dl><dt>Focus</dt><dd>Samenwerking</dd><dt>Aanpak</dt><dd>Stemt rustig af</dd><dt>Vraag</dt><dd>Wat hebben jullie nodig?</dd></dl></article></div></div></section>
 
   <!-- 4 · Voorspelling -->
-  <section class="slide cream" id="voorspellen" aria-labelledby="voorspellen-title">
+  <section class="slide dark editorial-night" id="voorspellen" aria-labelledby="voorspellen-title">
     <div class="wrap split">
       <div>
         <span class="kicker">In duo’s · Voorspelling</span>
@@ -404,7 +437,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </section>
 
   <!-- 6 · Lijn -->
-  <section class="slide" id="op-de-lijn" aria-labelledby="lijn-title">
+  <section class="slide dark" id="op-de-lijn" aria-labelledby="lijn-title">
     <div class="wrap split">
       <div>
         <span class="kicker">Plenair · Op de vloer</span>
@@ -425,7 +458,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </section>
 
   <!-- 7 · Kleur herkennen -->
-  <section class="slide cream" id="kleur-herkennen" aria-labelledby="kleur-title">
+  <section class="slide dark editorial-night" id="kleur-herkennen" aria-labelledby="kleur-title">
     <div class="wrap split">
       <div>
         <span class="kicker">In groepjes · Kleur herkennen</span>
@@ -442,12 +475,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </section>
 
   <!-- 8 · Bedrijfsuitje -->
-  <section class="slide cream" id="bedrijfsuitje" aria-labelledby="uitje-title">
+  <section class="slide dark editorial-night" id="bedrijfsuitje" aria-labelledby="uitje-title">
     <div class="wrap editorial"><div class="lead-in">
       <span class="kicker">In groepjes · 15 minuten voorbereiden · 3 minuten pitchen</span>
       <h2 id="uitje-title">Ontwerp een <span class="title-accent">extreem bedrijfsuitje</span></h2>
       <div class="instruction-group"><p class="instruction">Ontwerp met je groep een bedrijfsuitje waarin jullie DISC-kleur volledig de toon zet.</p></div>
-      <p class="reminder"><strong>Overdrijf!</strong> Ontwerp de dag waar jullie lyrisch van worden en pitch die alsof iedereen zich meteen wil inschrijven.</p>
+      <p class="reminder"><strong class="callout">Overdrijf!</strong> Ontwerp de dag waar jullie lyrisch van worden en pitch die alsof iedereen zich meteen wil inschrijven.</p>
       
 </div><div class="slide-copy"><ol class="stack count">
         <li>Hoe heet jullie uitje en wanneer is de dag geslaagd?</li>
@@ -461,7 +494,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </section>
 
   <!-- 9 · Nabespreking -->
-  <section class="slide dark" id="na-de-pitch" aria-labelledby="pitch-title">
+  <section class="slide cream" id="na-de-pitch" aria-labelledby="pitch-title">
     <div class="wrap">
       <span class="kicker">Plenair · Nabespreking</span>
 <h2 id="pitch-title">Na de pitch</h2>
